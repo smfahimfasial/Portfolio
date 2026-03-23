@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fahim Faisal — Web Developer</title>
+  <meta name="description" content="Portfolio of Fahim Faisal — web developer specializing in modern responsive front-end and full-stack web apps." />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0f13;
+      --card:#0f1720;
+      --muted:#94a3b8;
+      --accent:#7c5cff;        /* violet */
+      --accent-2:#00d4ff;      /* cyan */
+      --glass: rgba(255,255,255,0.04);
+      --success:#22c55e;
+      --danger:#ef4444;
+      --radius:12px;
+      --maxw:1100px;
+      color-scheme: dark;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,#061018 0%, #07121a 60%), var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      padding:32px 20px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+      margin:0 auto;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:28px;
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:52px;
+      height:52px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      border-radius:12px;
+      font-weight:800;
+      color:#07121a;
+      box-shadow:0 6px 20px rgba(124,92,255,0.16);
+      flex:0 0 52px;
+    }
+    .brand-text{
+      display:flex;
+      flex-direction:column;
+      line-height:1;
+    }
+    .brand-text .name{font-weight:700; font-size:16px}
+    .brand-text .role{font-size:12px; color:var(--muted)}
+
+    nav{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .nav-link{
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+      text-decoration:none;
+      padding:8px 12px;
+      border-radius:10px;
+    }
+    .nav-link:hover{background:var(--glass); color:#fff}
+
+    .cta{
+      padding:9px 14px;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#07121a;
+      font-weight:700;
+      border-radius:10px;
+      text-decoration:none;
+      box-shadow:0 8px 30px rgba(0,212,255,0.06);
+    }
+
+    main{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:28px;
+      align-items:start;
+    }
+
+    /* left column */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow: 0 6px 24px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .hero{
+      display:flex;
+      gap:20px;
+      align-items:center;
+    }
+    .avatar{
+      width:120px;
+      height:120px;
+      border-radius:18px;
+      background:linear-gradient(135deg,var(--accent-2),var(--accent));
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      color:#07121a;
+      font-size:32px;
+      flex:0 0 120px;
+      box-shadow:0 10px 40px rgba(124,92,255,0.12);
+    }
+
+    .hero-info h1{
+      margin:0 0 6px 0;
+      font-size:26px;
+      letter-spacing:-0.4px;
+    }
+    .hero-info p{margin:0;color:var(--muted)}
+    .hero-meta{
+      margin-top:14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .chip{
+      background:rgba(255,255,255,0.03);
+      padding:8px 10px;
+      border-radius:999px;
+      color:var(--muted);
+      font-weight:600;
+      font-size:13px;
+    }
+
+    /* sections */
+    section{margin-top:18px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .section-title h2{margin:0;font-size:16px}
+    .section-sub{color:var(--muted);font-size:13px}
+
+    .about p{color:var(--muted);margin:0 0 6px 0}
+
+    .skills-grid{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .skill{
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+      padding:10px 12px;
+      border-radius:10px;
+      font-weight:700;
+      font-size:13px;
+      color:#fff;
+    }
+
+    .projects{
+      display:grid;
+      gap:12px;
+    }
+    .project{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:14px;
+      border-radius:10px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .project-thumb{
+      width:84px;
+      height:64px;
+      border-radius:8px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      flex:0 0 84px;
+      display:grid;
+      place-items:center;
+      color:#07121a;
+      font-weight:800;
+      font-size:18px;
+    }
+    .project-body h3{margin:0;font-size:15px}
+    .project-body p{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+
+    .project-links{margin-top:8px;display:flex;gap:8px}
+    .btn-ghost{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;color:var(--muted);font-weight:700;font-size:13px;text-decoration:none;
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#07121a;padding:8px 12px;border-radius:8px;font-weight:800;text-decoration:none;font-size:13px;
+    }
+
+    /* right column (sidebar) */
+    .sidebar{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .contact-card{padding:18px}
+    .contact-item{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .contact-item .label{color:var(--muted);font-size:13px}
+    .socials{display:flex;gap:8px}
+    .socials a{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.02);text-decoration:none;color:var(--muted)}
+
+    /* testimonial */
+    .testimonial{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:14px;border-radius:12px; color:var(--muted); font-size:14px}
+
+    /* contact form */
+    form.input-grid{display:flex;flex-direction:column;gap:10px}
+    input[type="text"],input[type="email"],textarea{
+      background:rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.03);
+      color:inherit;
+      padding:10px 12px;
+      border-radius:10px;
+      font-size:14px;
+      outline:none;
+    }
+    textarea{min-height:110px;resize:vertical}
+    .form-row{display:flex;gap:10px}
+    .form-row .half{flex:1}
+
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px;padding-bottom:8px}
+
+    /* responsive */
+    @media (max-width:980px){
+      main{grid-template-columns:1fr; padding-bottom:24px}
+      .avatar{width:96px;height:96px;font-size:28px}
+      .hero-info h1{font-size:22px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">FF</div>
+        <div class="brand-text">
+          <div class="name">Fahim Faisal</div>
+          <div class="role">Web Developer</div>
+        </div>
+      </a>
+
+      <nav>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="cta" href="#" download>Download Resume</a>
+      </nav>
+    </header>
+
+    <main>
+      <div>
+        <div class="card hero">
+          <div class="avatar">FF</div>
+          <div class="hero-info">
+            <h1>Fahim Faisal — Front-end & Full-stack Web Developer</h1>
+            <p>Building accessible, performant, and maintainable web applications with modern tools and strong UX focus.</p>
+
+            <div class="hero-meta">
+              <span class="chip">React</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">Next.js</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">Tailwind / CSS</span>
+            </div>
+          </div>
+        </div>
+
+        <section id="about" class="card about">
+          <div class="section-title">
+            <h2>About</h2>
+            <div class="section-sub">Available for freelance & full-time</div>
+          </div>
+          <p>
+            I’m Fahim, a web developer with X years of experience delivering fast, accessible, and delightful web apps.
+            I focus on frontend architecture, performance optimization, and end-to-end developer experience.
+          </p>
+          <p style="margin-top:8px;color:var(--muted)">
+            Recent work includes e-commerce platforms, dashboards, and design system tooling. I enjoy mentoring teams and improving product delivery.
+          </p>
+        </section>
+
+        <section id="projects" class="card">
+          <div class="section-title">
+            <h2>Selected Projects</h2>
+            <div class="section-sub">Case studies & links</div>
+          </div>
+
+          <div class="projects">
+            <article class="project">
+              <div class="project-thumb">E1</div>
+              <div class="project-body">
+                <h3>E-Shop — Headless Commerce</h3>
+                <p>Next.js + Stripe + Sanity. Fast store, accessible checkout, 90+ Lighthouse perf score.</p>
+                <div class="project-links">
+                  <a class="btn-ghost" href="#" target="_blank">Live</a>
+                  <a class="btn-ghost" href="#" target="_blank">Code</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-thumb">D1</div>
+              <div class="project-body">
+                <h3>Admin Dashboard</h3>
+                <p>React, TypeScript, Recoil. Data-heavy UI with custom charts and responsive layout.</p>
+                <div class="project-links">
+                  <a class="btn-ghost" href="#" target="_blank">Demo</a>
+                  <a class="btn-ghost" href="#" target="_blank">Case Study</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-thumb">UI</div>
+              <div class="project-body">
+                <h3>Design System</h3>
+                <p>Reusable components, tokens, and docs. Built with Storybook and tested for accessibility.</p>
+                <div class="project-links">
+                  <a class="btn-ghost" href="#" target="_blank">Docs</a>
+                  <a class="btn-ghost" href="#" target="_blank">Source</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="skills" class="card">
+          <div class="section-title">
+            <h2>Skills</h2>
+            <div class="section-sub">Primary technologies & tools</div>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skill">HTML & Semantic Markup</div>
+            <div class="skill">CSS / SCSS / Tailwind</div>
+            <div class="skill">JavaScript & TypeScript</div>
+            <div class="skill">React & Next.js</div>
+            <div class="skill">Node.js & Express</div>
+            <div class="skill">Testing (Jest, Playwright)</div>
+            <div class="skill">Performance & Accessibility</div>
+            <div class="skill">CI/CD & Docker</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-title">
+            <h2>Testimonials</h2>
+            <div class="section-sub">What clients and colleagues say</div>
+          </div>
+
+          <div class="testimonial">
+            “Fahim consistently delivers high-quality work with strong attention to detail. He improved our app’s performance and developer experience.” — Product Lead, Acme Co.
+          </div>
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <div class="card contact-card">
+          <div class="section-title">
+            <h2>Contact</h2>
+            <div class="section-sub">Let’s build something</div>
+          </div>
+
+          <div class="contact-item">
+            <div style="width:10px"></div>
+            <div>
+              <div class="label">Email</div>
+              <div style="font-weight:700">hello@fahimfaisal.dev</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div style="width:10px"></div>
+            <div>
+              <div class="label">Location</div>
+              <div style="font-weight:700;color:var(--muted)">Dhaka, Bangladesh</div>
+            </div>
+          </div>
+
+          <div style="margin-top:8px" class="socials">
+            <a href="#" title="GitHub">GH</a>
+            <a href="#" title="LinkedIn">IN</a>
+            <a href="#" title="Twitter">TW</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <h2>Get in touch</h2>
+            <div class="section-sub">Send a message</div>
+          </div>
+
+          <form class="input-grid" id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <input class="half" type="text" id="name" placeholder="Name" required>
+              <input class="half" type="email" id="email" placeholder="Email" required>
+            </div>
+            <input type="text" id="subject" placeholder="Subject">
+            <textarea id="message" placeholder="Message" required></textarea>
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+              <button type="reset" class="btn-ghost" style="cursor:pointer">Reset</button>
+              <button id="sendBtn" class="btn-primary" type="submit" style="cursor:pointer">Send Message</button>
+            </div>
+            <div id="formNote" style="margin-top:8px;color:var(--muted);font-size:13px">This form is front-end only — wire to an email provider or server.</div>
+          </form>
+        </div>
+
+        <div class="card" style="padding:16px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div style="font-weight:800">Open for work</div>
+              <div style="color:var(--muted);font-size:13px">Freelance & full-time</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+              <div style="font-size:20px;font-weight:800;color:var(--accent)">Available</div>
+              <div style="font-size:12px;color:var(--muted)">Updated: Mar 23, 2026</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © Fahim Faisal — Web Developer • Built with care
+    </footer>
+  </div>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const sendBtn = document.getElementById('sendBtn');
+      sendBtn.textContent = 'Sending...';
+      sendBtn.disabled = true;
+      // Placeholder: integrate with your backend or email service (e.g., Formspree, Netlify Forms, server endpoint)
+      setTimeout(()=>{
+        sendBtn.textContent = 'Send Message';
+        sendBtn.disabled = false;
+        alert('Message simulated — integrate with a backend to send messages.');
+        document.getElementById('contactForm').reset();
+      },900);
+    }
+  </script>
+</body>
+</html>
